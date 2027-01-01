@@ -8,6 +8,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -19,8 +21,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.tv.foundation.lazy.list.TvLazyRow
-import androidx.tv.foundation.lazy.list.items
 import androidx.tv.material3.*
 
 class MainActivity : ComponentActivity() {
@@ -67,7 +67,7 @@ fun MashhadAppScreen() {
 
         Text(text = "متابعة المشاهدة", color = textPrimary, fontSize = 24.sp)
 
-        TvLazyRow(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
             items(items) { (title, quality) ->
                 var focused by remember { mutableStateOf(false) }
                 val scale by animateFloatAsState(if (focused) 1.05f else 1f, label = "cardScale")
